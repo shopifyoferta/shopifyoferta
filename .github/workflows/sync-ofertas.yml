@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - ofertas.html
+  workflow_dispatch:
 
 permissions:
   contents: write
