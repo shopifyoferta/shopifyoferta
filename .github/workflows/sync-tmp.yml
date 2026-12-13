@@ -1,0 +1,22 @@
+name: sync-tmp
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copiar novo index
+        run: |
+          cp tmp-ofertas/index.html index.html
+          rm -rf tmp-ofertas
+          ls -lh index.html
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "sync: atualizar index.html da loja"
+          git push
