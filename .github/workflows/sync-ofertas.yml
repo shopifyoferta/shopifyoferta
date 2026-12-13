@@ -1,0 +1,17 @@
+name: sync-ofertas
+on: workflow_dispatch
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace index with ofertas
+        run: |
+          mv ofertas.html index.html
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add -A
+          git commit -m "Sync index from ofertas export"
+          git push
