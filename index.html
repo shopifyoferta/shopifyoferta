@@ -118,6 +118,7 @@
         --ambar: #e8a33d;
         --ambar-claro: #ffc46b;
         --ambar-tinta: #241503;
+        --ambar-cta: linear-gradient(105deg, #e8a33d 0%, #ffc46b 48%, #f0b04a 78%, #e8a33d 100%);
         --esmeralda: #3ecf9b;
         --esmeralda-claro: #8fe8c3;
         --esmeralda-fundo: linear-gradient(150deg, #0e4a37, #07271d 72%);
@@ -418,9 +419,9 @@
       }
       .od-btn svg { width: 16px; height: 16px; flex: none; transition: transform .18s ease; }
       .od-btn.principal, .btn {
-        background: var(--champagne-metal); background-size: 170% 100%; background-position: 18% 0;
+        background: var(--ambar-cta); background-size: 170% 100%; background-position: 18% 0;
         color: #241b08;
-        box-shadow: 0 14px 32px rgba(160,116,40,.38), inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(90,64,20,.4);
+        box-shadow: 0 14px 32px rgba(232,163,61,.42), inset 0 1px 0 rgba(255,255,255,.6), inset 0 -1px 0 rgba(120,72,8,.45);
       }
       .od-btn.principal:hover, .btn:hover { background-position: 82% 0; filter: brightness(1.04); }
       .od-btn.secundario { background: transparent; color: var(--marfim); border: 1px solid var(--linha-forte); }
@@ -662,6 +663,17 @@
          opcionais (Pix, frete, avaliação) ficam abaixo do preço e
          nunca o deslocam. */
       .corpo { padding: 15px 14px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+      /* Hierarquia de compra (correção Clarity 13/12/2026: cliques em
+         foto/título e zero no botão): condições e avaliação vêm antes,
+         e o bloco preço + "Ver oferta" fecha o card, com o preço
+         imediatamente acima do botão em todos os cards. */
+      .corpo .cat-label { order: 1; }
+      .corpo h3 { order: 2; }
+      .corpo .resumo { order: 3; }
+      .corpo .pix, .corpo .avaliacao { order: 4; }
+      .corpo .de-linha { order: 5; }
+      .corpo .preco-linha { order: 6; }
+      .corpo .acao { order: 7; }
       .cat-label {
         margin: 0; min-height: 16px; display: flex; align-items: center; gap: 7px;
         font-size: 11px; font-weight: 800; letter-spacing: .18em;
@@ -680,10 +692,10 @@
         overflow: hidden; min-height: 3em;
       }
       .linha-off { display: none; }
-      .de-linha { margin-top: 2px; min-height: 20px; font-size: 13px; font-weight: 700; color: var(--marfim-3); }
+      .de-linha { margin-top: auto; padding-top: 12px; min-height: 20px; font-size: 13px; font-weight: 700; color: var(--marfim-3); }
       .de-linha s { text-decoration-thickness: 1.5px; }
       .preco-linha { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; min-height: 27px; }
-      .por { font-family: var(--display); font-weight: 800; font-size: 24px; line-height: 1.05; letter-spacing: -.02em; }
+      .por { font-family: var(--display); font-weight: 800; font-size: 26px; line-height: 1.05; letter-spacing: -.02em; }
       .pix { font-size: 12.5px; font-weight: 800; color: var(--marfim-2); line-height: 1.45; }
       .pix-box { font-size: 13px; padding: 9px 12px; border-radius: 12px; margin-top: 2px; }
       .pix-box svg { width: 15px; height: 15px; }
@@ -693,22 +705,35 @@
       .estrelas .fila { display: inline-flex; gap: 1px; color: rgba(232,213,168,.3); }
       .estrelas .fila.cheia { position: absolute; inset: 0; overflow: hidden; color: var(--ambar); white-space: nowrap; }
       .estrelas svg { width: 14px; height: 14px; flex: none; }
-      .acao { margin-top: auto; padding-top: 14px; display: grid; gap: 8px; }
+      .acao { margin-top: 0; padding-top: 10px; display: grid; gap: 7px; }
       .btn-detalhes {
         width: 100%; min-height: 44px; border-radius: 14px;
-        border: 1px solid var(--linha-forte); background: rgba(255,255,255,.02);
-        color: var(--marfim-2); font-weight: 800; font-size: 13px; cursor: pointer;
+        border: 1px solid transparent; background: transparent;
+        color: var(--marfim-3); font-weight: 700; font-size: 13px; cursor: pointer;
+        text-decoration: underline; text-underline-offset: 3px;
         display: flex; align-items: center; justify-content: center; gap: 7px;
         transition: border-color .16s ease, color .16s ease, background .16s ease, transform .12s ease;
       }
       .btn-detalhes:hover { border-color: rgba(255,196,107,.65); color: #ffffff; background: rgba(201,164,92,.1); }
       .btn {
-        display: flex; align-items: center; justify-content: center; gap: 7px;
-        text-decoration: none; font-weight: 800; font-size: 14.5px;
-        min-height: 52px; border-radius: 14px; padding: 6px 10px; text-align: center;
+        display: flex; align-items: center; justify-content: center; gap: 8px;
+        width: 100%;
+        text-decoration: none; font-weight: 800; font-size: 16px; letter-spacing: .01em;
+        min-height: 56px; border-radius: 14px; padding: 8px 12px; text-align: center;
         transition: background-position .24s ease, filter .18s ease, transform .12s ease;
       }
-      .btn svg { width: 15px; height: 15px; flex: none; color: #241b08; transition: transform .18s ease; }
+      .btn svg { width: 17px; height: 17px; flex: none; color: #241b08; transition: transform .18s ease; }
+
+      .acao .btn { order: 0; }
+      .acao .btn-detalhes { order: 2; }
+      .acao .cta-microcopy {
+        order: 1; margin: 0; padding: 0; border: 0; background: transparent;
+        display: flex; align-items: center; justify-content: center; gap: 6px;
+        font-size: 12.5px; font-weight: 800; line-height: 1.4; text-align: center;
+        color: var(--esmeralda-claro);
+      }
+      .acao .cta-microcopy:not(.pix-box)::before { content: "\2713"; color: var(--esmeralda); font-weight: 900; }
+      .acao .cta-microcopy svg { width: 14px; height: 14px; flex: none; }
 
       /* Casa (2 ofertas) usa o card normal, lado a lado na grade. */
 
@@ -959,6 +984,13 @@
         text-transform: uppercase; padding: 12px 4px 5px; text-align: center;
       }
       .det-thumbs .det-thumb { align-self: center; font-size: 13px; min-height: 42px; padding: 9px 16px; }
+      .det-dir { display: flex; flex-direction: column; }
+      .det-dir .det-titulo { order: 1; }
+      .det-dir .det-meta { order: 2; }
+      .det-dir .det-preco-caixa { order: 3; }
+      .det-dir .det-nav { order: 4; }
+      .det-dir .det-veredito { order: 5; }
+      .det-dir .det-historia { order: 6; }
       .det-titulo { font-family: var(--display); font-weight: 800; font-size: var(--tam-detalhe); line-height: 1.12; margin: 24px 0 10px; letter-spacing: -.02em; }
       .det-meta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
       .det-meta .avaliacao { font-size: 14px; margin: 0; }
@@ -995,8 +1027,8 @@
       .para-quem span { color: var(--marfim-2); font-weight: 600; }
       .para-quem b { color: var(--marfim); }
       .det-preco-caixa {
-        margin-top: 20px; background: var(--verniz), var(--piano);
-        border: 1px solid var(--linha); border-radius: 22px;
+        margin-top: 18px; background: var(--verniz), var(--piano);
+        border: 1px solid rgba(255,196,107,.5); border-radius: 22px;
         box-shadow: var(--sombra); padding: 24px; scroll-margin-top: 84px;
       }
       .det-de { color: var(--marfim-3); text-decoration: line-through; font-weight: 700; font-size: 15.5px; }
@@ -1022,7 +1054,7 @@
       .det-custo { margin-top: 12px; font-size: 13.5px; font-weight: 700; color: var(--marfim-2); }
       .det-custo b { color: var(--marfim); }
       .det-cta { margin-top: 20px; }
-      .det-cta .btn { width: 100%; min-height: 58px; font-size: 16px; border-radius: 15px; }
+      .det-cta .btn { width: 100%; min-height: 60px; font-size: 17px; border-radius: 15px; }
       .det-aviso { margin: 12px 0 0; font-size: 12.5px; color: var(--marfim-3); font-weight: 600; text-align: center; }
       .det-como { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--linha); }
       .det-como .c-k { margin: 0 0 12px; font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--champagne-claro); }
@@ -1110,15 +1142,15 @@
         position: sticky; bottom: 0; z-index: 6;
         padding: 13px 16px calc(13px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
         background: rgba(5,5,5,.96); backdrop-filter: blur(12px);
-        border-top: 1px solid var(--linha-forte);
+        border-top: 1px solid rgba(255,196,107,.55);
         box-shadow: 0 -18px 44px rgba(0,0,0,.65);
       }
       .det-rodape-in { max-width: 1180px; margin: 0 auto; width: 100%; display: flex; align-items: center; gap: 16px; }
       .det-rodape-preco { display: grid; line-height: 1.15; min-width: 0; }
       .det-rodape-preco s { color: var(--marfim-3); font-size: 12.5px; font-weight: 700; }
-      .det-rodape-preco b { font-family: var(--display); font-size: 24px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; color: var(--marfim); font-variant-numeric: tabular-nums; }
+      .det-rodape-preco b { font-family: var(--display); font-size: 25px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; color: var(--ambar-claro); font-variant-numeric: tabular-nums; }
       .det-rodape-preco span { font-size: 11.5px; font-weight: 800; color: #5fe0ae; white-space: nowrap; }
-      .det-rodape-fixo .btn { flex: 1; min-height: 56px; font-size: 16px; border-radius: 15px; }
+      .det-rodape-fixo .btn { flex: 1; min-height: 58px; font-size: 17px; border-radius: 15px; }
 
       /* ================= RESPONSIVO ================= */
       /* Hero em coluna única: Oferta do Dia logo após a busca,
@@ -1159,7 +1191,8 @@
         .od-chip:nth-child(3) { display: none; }
         .od-acoes { order: 5; margin-top: 12px; grid-template-columns: 1fr; gap: 8px; }
         .od-pix { order: 6; } .od-veredito { order: 7; }
-        .od-btn { min-height: 48px; }
+        .od-btn { min-height: 52px; }
+        .od-btn.principal { min-height: 56px; font-size: 16px; }
         .od-corpo { padding: 13px 16px 16px; }
         .od-nome { font-size: 19px; }
         .od-precos { margin-top: 8px; }
@@ -1221,7 +1254,7 @@
         .divisor { margin-top: 52px; }
         .corpo { padding: 17px 17px 18px; }
         .preco-linha { min-height: 31px; }
-        .por { font-size: 28px; }
+        .por { font-size: 29px; }
         .lista.com-divisores .card[data-cat="casa"] { grid-template-columns: minmax(240px, 360px) 1fr; }
         .barra-logo { display: block; }
         .barra-in { padding: 10px 24px; }
@@ -1257,10 +1290,11 @@
         .od-pix { margin-top: 10px; padding: 9px 14px; }
         .od-veredito { margin-top: 10px; padding-top: 10px; }
         .od-acoes { margin-top: 12px; }
-        .od-btn { min-height: 50px; }
+        .od-btn { min-height: 52px; }
+        .od-btn.principal { min-height: 56px; font-size: 16px; }
         .hero-marca { font-size: 46px; }
         .lista { gap: 24px; }
-        .por { font-size: 30px; }
+        .por { font-size: 31px; }
         .preco-linha { min-height: 33px; }
         .det-grade { display: grid; grid-template-columns: minmax(0,1.02fr) minmax(0,.98fr); gap: 44px; align-items: start; padding-top: 10px; }
         .det-esq { position: sticky; top: 84px; }
@@ -3024,12 +3058,25 @@
             if (svgAntigo) svgAntigo.remove();
           }
           if (acao) {
+            var btnOferta = acao.querySelector('.btn');
+            /* Fato real já escrito no card (entrega antes do Natal ou
+               frete grátis) desce para logo abaixo do botão de compra,
+               como microcopy de reassurance. Nada é inventado: o nó é
+               movido, mantendo a classe .pix para o detalhe ler igual. */
+            var fatoCta = null;
+            Array.prototype.forEach.call(card.querySelectorAll('.corpo > .pix'), function (cond) {
+              if (!fatoCta && /antes do Natal|Frete grátis/i.test(cond.textContent)) fatoCta = cond;
+            });
+            if (fatoCta && btnOferta) {
+              fatoCta.classList.add('cta-microcopy');
+              btnOferta.insertAdjacentElement('afterend', fatoCta);
+            }
             var btnDet = document.createElement('button');
             btnDet.type = 'button';
             btnDet.className = 'btn-detalhes';
             btnDet.textContent = 'Ver detalhes';
             btnDet.addEventListener('click', function () { abrirDetalhe(card, btnDet); });
-            acao.insertBefore(btnDet, acao.firstChild);
+            acao.appendChild(btnDet);
           }
           var extraCard = detalheDe(card);
           var tituloCard = card.querySelector('h3');
@@ -3268,6 +3315,10 @@
           }).join('');
           var condPix = '';
           d.condicoes.forEach(function (c) { if (c.indexOf('no Pix') !== -1) condPix = c; });
+          var condFato = '';
+          d.condicoes.forEach(function (c) {
+            if (!condFato && /antes do Natal|Frete grátis/i.test(c)) condFato = c;
+          });
 
           var economiaHtml = '';
           var pixValor = condPix ? precoDe(condPix) : 0;
@@ -3434,7 +3485,7 @@
             '<div class="det-rodape-in"><div class="det-rodape-preco">' +
               (d.deTexto ? '<s>' + escapar(d.deTexto) + '</s>' : '') +
               '<b>' + escapar(d.porTexto) + '</b>' +
-              (condPix ? '<span>' + escapar(condPix) + '</span>' : '') +
+              ((condPix || condFato) ? '<span>' + escapar(condPix || condFato) + '</span>' : '') +
             '</div>' +
             '<a class="btn" href="' + escapar(d.link) + '" target="_blank" rel="noopener sponsored">Ver oferta' +
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>';
