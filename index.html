@@ -92,7 +92,8 @@
          · marfim/branco = texto e áreas de foto (30%)
          · champanhe    = preço, CTA principal e filetes
          · âmbar        = desconto, economia e destaque pontual
-         · esmeralda    = confiança: Pix, frete e verificação
+         · esmeralda    = confiança: Pix e verificação
+         · azul vivo    = frete grátis (texto e ícone brancos)
          ============================================================ */
       :root {
         color-scheme: dark;
@@ -116,6 +117,9 @@
         --esmeralda: #3ecf9b;
         --esmeralda-claro: #8fe8c3;
         --esmeralda-fundo: linear-gradient(150deg, #0e4a37, #07271d 72%);
+        --azul-frete: linear-gradient(135deg, #4285f4 0%, #3b82f6 55%, #3578e5 100%);
+        --azul-frete-borda: rgba(147,197,253,.65);
+        --azul-frete-sombra: 0 8px 20px rgba(59,130,246,.35), inset 0 1px 0 rgba(255,255,255,.35);
         --linha: rgba(232,213,168,.16);
         --linha-forte: rgba(232,213,168,.34);
         --filete: linear-gradient(90deg, transparent, rgba(232,213,168,.5) 18%, rgba(246,231,184,.75) 50%, rgba(232,213,168,.5) 82%, transparent);
@@ -441,6 +445,22 @@
       }
       .od-pix { margin: 14px 0 0; font-size: 14.5px; padding: 11px 14px; border-radius: 12px; }
       .od-pix svg, .pix-box svg { width: 16px; height: 16px; flex: none; }
+      /* Frete grátis: azul vivo da referência do dono, com o nome e o
+         ícone em branco puro. Só o frete muda: o selo do Pix
+         (.pix-box sem .frete-box) continua esmeralda. */
+      .od-pix, .pix-box.frete-box {
+        background: var(--azul-frete); color: #ffffff;
+        border-color: var(--azul-frete-borda); box-shadow: var(--azul-frete-sombra);
+      }
+      .od-pix svg, .pix-box.frete-box svg { color: #ffffff; }
+      /* Na grade o frete desce para baixo do botão como microcopy:
+         a faixa azul fica (vence o fundo transparente da microcopy). */
+      .acao .cta-microcopy.frete-box {
+        background: var(--azul-frete); color: #ffffff;
+        border: 1px solid var(--azul-frete-borda); box-shadow: var(--azul-frete-sombra);
+        padding: 7px 12px; border-radius: 12px;
+      }
+      .acao .cta-microcopy.frete-box svg { color: #ffffff; }
       .od-veredito { margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--linha); font-size: 13.5px; line-height: 1.55; color: var(--marfim-2); font-weight: 600; }
       .od-veredito b { color: var(--marfim); }
       .od-acoes { display: grid; grid-template-columns: 1.5fr 1fr; gap: 10px; margin-top: 16px; }
@@ -1281,6 +1301,10 @@
       .det-rodape-preco s { color: var(--marfim-3); font-size: 12.5px; font-weight: 700; }
       .det-rodape-preco b { font-family: var(--display); font-size: 25px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; color: var(--ambar-claro); font-variant-numeric: tabular-nums; }
       .det-rodape-preco span { font-size: 11.5px; font-weight: 800; color: #5fe0ae; white-space: nowrap; }
+      .det-rodape-preco span.frete-rodape {
+        justify-self: start; margin-top: 4px; padding: 3px 9px; border-radius: 999px;
+        background: var(--azul-frete); color: #ffffff; border: 1px solid var(--azul-frete-borda);
+      }
       .det-rodape-fixo .btn { flex: 1; min-height: 58px; font-size: 17px; border-radius: 15px; }
 
       /* ================= RESPONSIVO ================= */
@@ -2768,7 +2792,7 @@
                   <span class="od-chip">−R$ 64,22</span>
                   <span class="od-chip">Curadoria verificada</span>
                 </div>
-                <p class="od-pix">
+                <p class="od-pix frete-box">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 9.5h-6.5z"/></svg>
                   Frete grátis
                 </p>
@@ -5048,6 +5072,7 @@
             var t = cond.textContent;
             if (t.indexOf('no Pix') !== -1 || t.indexOf('Frete grátis') !== -1) {
               cond.classList.add('pix-box');
+              if (t.indexOf('Frete grátis') !== -1) cond.classList.add('frete-box');
               cond.insertAdjacentHTML('afterbegin',
                 '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 9.5h-6.5z"/></svg>');
             }
@@ -5343,8 +5368,9 @@
 
           var raio = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 9.5h-6.5z"/></svg>';
           var condicoes = d.condicoes.map(function (c) {
-            var destaque = c.indexOf('no Pix') !== -1 || c.indexOf('Frete grátis') !== -1;
-            return '<span class="pix' + (destaque ? ' pix-box' : '') + '">' + (destaque ? raio : '') + escapar(c) + '</span>';
+            var frete = c.indexOf('Frete grátis') !== -1;
+            var destaque = c.indexOf('no Pix') !== -1 || frete;
+            return '<span class="pix' + (destaque ? ' pix-box' : '') + (frete ? ' frete-box' : '') + '">' + (destaque ? raio : '') + escapar(c) + '</span>';
           }).join('');
           var condPix = '';
           d.condicoes.forEach(function (c) { if (c.indexOf('no Pix') !== -1) condPix = c; });
@@ -5533,11 +5559,13 @@
               : '') +
             (relacionados ? '<section class="det-secao"><h3>Você também pode gostar</h3><div class="det-rel">' + relacionados + '</div></section>' : '');
 
+          var rodapeFato = condPix || condFato;
+          var rodapeFrete = !condPix && /Frete grátis/i.test(condFato);
           detRodape.innerHTML =
             '<div class="det-rodape-in"><div class="det-rodape-preco">' +
               (d.deTexto ? '<s>' + escapar(d.deTexto) + '</s>' : '') +
               '<b>' + escapar(d.porTexto) + '</b>' +
-              ((condPix || condFato) ? '<span>' + escapar(condPix || condFato) + '</span>' : '') +
+              (rodapeFato ? '<span' + (rodapeFrete ? ' class="frete-rodape"' : '') + '>' + escapar(rodapeFato) + '</span>' : '') +
             '</div>' +
             '<a class="btn" href="' + escapar(d.link) + '" target="_blank" rel="noopener sponsored">Ver oferta' +
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>';
