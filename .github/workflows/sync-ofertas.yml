@@ -1,0 +1,23 @@
+name: Sync ofertas
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar e verificar arquivo
+        run: |
+          curl -L -o ofertas.html "https://muse.ai/files/1559995317188099/1187328473984039/bi8b53dr0ex30oiwgooje1yb/ofertas.html"
+          test "$(stat -c%s ofertas.html)" = "27608816"
+          echo "0afd1dc0acc92227859e3518e104cfa8  ofertas.html" | md5sum -c -
+          cp ofertas.html index.html
+      - name: Commit e push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "Atualizar ofertas 14/12 19h: Cetaphil Pix R$ 186,02, Amend Pix R$ 102,34 (55% OFF), Nautica Pix R$ 98,45, Brae Pix R$ 89,90, Jumbo Pix R$ 149,82, cupom Principia 10% OFF, precos conferidos ao vivo"
+          git push
