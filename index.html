@@ -27,7 +27,7 @@
     <title>Ofertas — ShopifyOferta</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Cormorant+Garamond:ital,wght@1,600;1,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -1516,14 +1516,13 @@
          CAMADA FLAGSHIP (14/12/2026) — elevação premium pedida
          pelo dono: padrão de empresa grande de alta performance.
          Mesma identidade (black piano + champanhe), com escala
-         maior, serifada editorial nos destaques, materiais com
+         maior, materiais com
          profundidade, respiro generoso e entrada em cascata.
          Nada muda em preço, link, foto de produto ou regra de
          primeira tela: os guardas de celular e de tela baixa
          no fim desta camada restauram os tamanhos compactos.
          ============================================================ */
       :root {
-        --serifada: "Cormorant Garamond", Georgia, serif;
         --tam-secao: clamp(32px, 4.4vw, 48px);
         --tam-categoria: 27px;
         --tam-detalhe: clamp(30px, 4.4vw, 42px);
@@ -1533,11 +1532,13 @@
       .wrap, .hero-in, .barra-in, .foot-in { max-width: 1280px; }
       .progresso { height: 4px; box-shadow: 0 0 14px rgba(255,196,107,.65); }
 
-      /* Serifada editorial: a palavra de destaque de cada título
-         ganha contraste de revista premium contra o Archivo. */
+      /* Título numa família só (pedido do dono em 14/12/2026,
+         circulou o hero): nada de letra fininha inclinada
+         misturada com a letra de forma — a palavra de destaque
+         muda só de cor (dourado champanhe), nunca de fonte. */
       .hero h1 em, .secao-cab h2 em, .grade-cab h2 em, .foot-frase em {
-        font-family: var(--serifada); font-style: italic; font-weight: 700;
-        font-size: 1.14em; letter-spacing: -.01em;
+        font-family: var(--display); font-style: normal; font-weight: 900;
+        font-size: 1em; letter-spacing: inherit;
       }
       .secao-cab h2 em, .grade-cab h2 em { color: var(--champagne-claro); }
       .hero h1 { letter-spacing: -.035em; line-height: .98; }
@@ -1811,8 +1812,8 @@
         font-size: clamp(23px, 4.6vw, 32px); line-height: 1.08; margin: 0;
       }
       .area-ofertas-cab h3 em {
-        font-family: var(--serifada); font-style: italic; font-weight: 700;
-        font-size: 1.14em; color: var(--champagne-claro);
+        font-family: var(--display); font-style: normal; font-weight: 900;
+        font-size: 1em; letter-spacing: inherit; color: var(--champagne-claro);
       }
       .area-ofertas-sub { margin: 6px 0 0; font-size: 13.5px; font-weight: 700; color: var(--marfim-2); }
       .area-ofertas-off {
@@ -1911,8 +1912,8 @@
         font-size: clamp(27px, 4vw, 40px); line-height: 1.05; margin: 0;
       }
       .area-vitrine-cab h3 em {
-        font-family: var(--serifada); font-style: italic; font-weight: 700;
-        font-size: 1.14em; color: var(--champagne-claro);
+        font-family: var(--display); font-style: normal; font-weight: 900;
+        font-size: 1em; letter-spacing: inherit; color: var(--champagne-claro);
       }
       .area-vitrine-sub { margin: 0 0 4px; color: var(--marfim-2); font-weight: 600; font-size: 14.5px; max-width: 44ch; }
       .area-faixa-limpar {
@@ -2453,8 +2454,6 @@
       .area-ofertas.troca-voltando, .area-vitrine.troca-voltando { animation: area-desliza-voltando .45s cubic-bezier(.22,.61,.36,1) backwards; }
       @keyframes area-desliza { from { opacity: 0; transform: translateX(42px); } to { opacity: 1; transform: none; } }
       @keyframes area-desliza-voltando { from { opacity: 0; transform: translateX(-42px); } to { opacity: 1; transform: none; } }
-      /* Enquanto a fileira desliza sozinha, o snap não briga com ela. */
-      .area-fileira.auto-rolando { scroll-snap-type: none; }
       @media (prefers-reduced-motion: reduce) {
         .aba-progresso { display: none; }
         .area-trilha { transition: none; }
@@ -2622,6 +2621,83 @@
       }
       @media (prefers-reduced-motion: reduce) {
         .area-faixas { scroll-behavior: auto; }
+      }
+
+      /* ============================================================
+         MINI-CARDS UNIFORMES (14/12/2026, dono viu o painel de
+         Cozinha no celular e pediu a fileira mais bonita e
+         uniforme): toda foto mora no mesmo quadrado branco
+         emoldurado dentro do card — produto centralizado com
+         contain, sem corte, e foto de cena sem sangrar até a
+         borda diferente dos outros. O bloco de preço ancora
+         embaixo, com a linha do Pix sempre reservada (selo
+         verde quando existe), então de/por fecham na mesma
+         linha em todos os cards. A fileira não desliza mais
+         sozinha: em repouso o primeiro card aparece inteiro
+         alinhado à esquerda e o deslize manual encaixa card
+         a card (scroll-snap), com respiro nas bordas.
+         ============================================================ */
+      /* A animação de troca do painel desliza na horizontal sem
+         empurrar a página para o lado no celular. */
+      .destaque-secao { overflow-x: clip; }
+      .area-fileira {
+        scroll-snap-type: x mandatory;
+        scroll-padding-left: 2px;
+        scroll-padding-right: 16px;
+        overscroll-behavior-x: contain;
+      }
+      .mini-card { scroll-snap-align: start; scroll-snap-stop: always; }
+      .mini-foto {
+        margin: 8px 8px 0; aspect-ratio: 1 / 1;
+        border-radius: 12px; background: #ffffff;
+        box-shadow: inset 0 0 0 1px rgba(17,17,17,.07);
+      }
+      .mini-foto img {
+        object-fit: contain; object-position: center;
+        padding: 6px; background: #ffffff;
+      }
+      .mini-off { top: 8px; left: 8px; }
+      .mini-corpo {
+        flex: 1; display: grid; align-content: end;
+        gap: 2px; padding: 10px 12px 12px; min-width: 0;
+      }
+      .mini-de { min-height: 16px; line-height: 1.35; }
+      .mini-por { line-height: 1.08; }
+      .mini-pix {
+        height: 20px; display: flex; align-items: center;
+        justify-self: start; line-height: 1;
+      }
+      .mini-pix:not(:empty) {
+        padding: 3px 8px; border-radius: 999px;
+        background: #e4f3ea; color: #0b6b4f;
+        font-size: 10.5px; font-weight: 800; letter-spacing: .02em;
+      }
+      @media (min-width: 700px) {
+        .mini-foto { margin: 10px 10px 0; border-radius: 14px; }
+        .mini-corpo { padding: 11px 13px 13px; }
+      }
+      @media (max-width: 480px) {
+        .mini-foto { margin: 7px 7px 0; border-radius: 11px; }
+        .mini-foto img { padding: 4px; }
+        .mini-corpo { padding: 9px 10px 11px; }
+        .mini-pix { height: 19px; }
+      }
+
+      /* ============================================================
+         TIPOGRAFIA ÚNICA NOS TÍTULOS (14/12/2026, pedido do
+         dono): hero, seções, banner e painel da área, vitrine,
+         categorias, nomes de produto (card, ranking, detalhe e
+         relacionados) e rodapé — tudo Archivo, sem letra
+         inclinada. Hierarquia por tamanho, peso e cor; a
+         palavra de destaque só muda de cor para o dourado.
+         ============================================================ */
+      h1, h2, h3, .foot-frase, .area-nome, .mega-corpo .m-nome,
+      .rank-nome, .rel-card .rel-nome, .faixa-rotulo {
+        font-family: var(--display); font-style: normal;
+      }
+      h1 em, h2 em, h3 em, .foot-frase em {
+        font-family: var(--display); font-style: normal;
+        font-weight: 900; font-size: 1em; letter-spacing: inherit;
       }
     </style>
   </head>
@@ -3726,25 +3802,16 @@
            Beleza; ao pousar num clone, a trilha volta sem
            transição para o slide real equivalente. */
         var ORDEM_AREAS = ['beleza', 'cabelo', 'cozinha', 'casa'];
-        var destaqueSecao = document.getElementById('destaque-secao');
         var rotacao = {
-          duracao: 5000, decorrido: 0, pausadoAte: 0, autoRolagemAte: 0,
-          visivel: false, tocando: false,
-          ultimoAuto: 0, resetFileiraAte: 0,
+          duracao: 5000, decorrido: 0,
+          visivel: false, arrastando: false,
           posicaoVisual: 1, direcao: 1, normalizarTimer: null,
           reduzido: window.matchMedia('(prefers-reduced-motion: reduce)').matches
         };
-        function pausarRotacao(ms) {
-          var ate = performance.now() + ms;
-          if (ate > rotacao.pausadoAte) rotacao.pausadoAte = ate;
-          if (ate > rotacao.autoRolagemAte) rotacao.autoRolagemAte = ate;
-        }
         /* Arrasto, aba ou pontinho: o próximo deslize automático
            só vem 5 segundos depois da interação. */
         function reiniciarTemporizador() {
           rotacao.decorrido = 0;
-          rotacao.pausadoAte = 0;
-          rotacao.autoRolagemAte = 0;
           atualizarProgresso();
         }
         function atualizarProgresso() {
@@ -3879,8 +3946,6 @@
             areaOfertasOff.style.display = pronta.offDisplay;
             areaOfertas.setAttribute('aria-label', 'Ofertas de ' + area.nome);
             areaFileira.replaceChildren.apply(areaFileira, pronta.miniCards);
-            rotacao.resetFileiraAte = performance.now() + 200;
-            areaFileira.classList.remove('auto-rolando');
             areaFileira.scrollLeft = 0;
             areaVitrineK.textContent = 'Vitrine de ' + area.nome;
             areaVitrineSub.textContent = 'Ofertas de ' + area.nome.toLowerCase() +
@@ -3917,11 +3982,9 @@
               '</span><span class="mini-corpo">' +
               '<span class="mini-de">' + (d.de > d.menor ? 'de <s>' + escapar(d.deTexto) + '</s>' : '') + '</span>' +
               '<span class="mini-por">' + reais(d.menor) + '</span>' +
-              (d.menorNoPix ? '<span class="mini-pix">no Pix</span>' : '') +
+              '<span class="mini-pix">' + (d.menorNoPix ? 'no Pix' : '') + '</span>' +
               '</span></button>';
           }).join('');
-          rotacao.resetFileiraAte = performance.now() + 200;
-          areaFileira.classList.remove('auto-rolando');
           areaFileira.scrollLeft = 0;
           /* Vitrine por faixa de preço, com a foto real do maior
              desconto de cada faixa. */
@@ -4036,20 +4099,19 @@
           });
           var setaAnterior = document.getElementById('area-seta-anterior');
           var setaProxima = document.getElementById('area-seta-proxima');
-          if (setaAnterior) setaAnterior.addEventListener('click', function () {
-            pausarRotacao(7000);
-            areaFileira.scrollBy({ left: -380, behavior: 'smooth' });
-          });
-          if (setaProxima) setaProxima.addEventListener('click', function () {
-            pausarRotacao(7000);
-            areaFileira.scrollBy({ left: 380, behavior: 'smooth' });
-          });
+          function rolarFileira(direcao) {
+            var primeiro = areaFileira.querySelector('.mini-card');
+            var passo = primeiro ? primeiro.offsetWidth + 14 : 190;
+            var suave = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            areaFileira.scrollBy({ left: direcao * passo, behavior: suave ? 'smooth' : 'auto' });
+          }
+          if (setaAnterior) setaAnterior.addEventListener('click', function () { rolarFileira(-1); });
+          if (setaProxima) setaProxima.addEventListener('click', function () { rolarFileira(1); });
         }
         if (areaFaixas) {
           areaFaixas.addEventListener('click', function (ev) {
             var botao = ev.target.closest ? ev.target.closest('[data-faixa-min]') : null;
             if (!botao) return;
-            pausarRotacao(9000); rotacao.decorrido = 0;
             var min = parseFloat(botao.getAttribute('data-faixa-min'));
             var max = parseFloat(botao.getAttribute('data-faixa-max'));
             faixaPreco = (faixaPreco && faixaPreco.min === min && categoria === areaAba)
@@ -4069,7 +4131,6 @@
         }
         if (areaFaixaLimpar) {
           areaFaixaLimpar.addEventListener('click', function () {
-            pausarRotacao(6000);
             faixaPreco = null;
             aplicar();
           });
@@ -4183,23 +4244,31 @@
         /* ---------- Carrossel do destaque ----------
            Beleza → Cabelo → Cozinha → Casa → Beleza, deslizando
            sozinho a cada 5 segundos, com a barrinha da aba ativa
-           mostrando o tempo. O mouse parado sobre a seção NÃO
-           congela a rotação. Pausa só com detalhe aberto, seção
-           fora da tela, aba oculta, prefers-reduced-motion ou
-           dedo/mouse pressionando a seção; arrasto, aba e
-           pontinho reiniciam o temporizador do zero. A fileira
-           de mini-cards desliza devagar junto e volta ao início
-           a cada troca de área. */
-        function podeGirar(agora) {
+           mostrando o tempo. O mouse parado sobre o banner
+           (hover) NÃO congela a rotação, nem pressionar a seção
+           sem arrastar. Pausa só com detalhe aberto, seção fora
+           da tela, aba oculta ou prefers-reduced-motion — e a
+           troca automática espera o arrasto horizontal em
+           andamento terminar. Arrasto, aba e pontinho reiniciam
+           o temporizador do zero. A fileira de mini-cards volta
+           ao início alinhada a cada troca de área e o deslize
+           manual encaixa card a card (scroll-snap). */
+        function podeGirar() {
           return !rotacao.reduzido && rotacao.visivel && !document.hidden &&
             !document.body.classList.contains('travado') &&
-            !rotacao.tocando && agora >= rotacao.pausadoAte;
+            !rotacao.arrastando;
         }
         var ultimoQuadro = 0;
         var estavaTravado = false;
         function quadroRotacao(agora) {
           requestAnimationFrame(quadroRotacao);
-          var dt = ultimoQuadro ? Math.min(agora - ultimoQuadro, 100) : 0;
+          /* Tempo real de relógio, sem teto por quadro: com
+             poucos quadros por segundo, um teto esticaria os
+             5 segundos para perto de 10. Nas pausas permitidas
+             o quadro continua rodando e atualizando
+             ultimoQuadro, então nada acumula; aba oculta para
+             o rAF e o retorno zera ultimoQuadro abaixo. */
+          var dt = ultimoQuadro ? agora - ultimoQuadro : 0;
           ultimoQuadro = agora;
           var travado = document.body.classList.contains('travado');
           /* Fechou o detalhe: o tempo decorrido zera e a próxima
@@ -4207,16 +4276,8 @@
              sem pausa extra na retomada. */
           if (estavaTravado && !travado) reiniciarTemporizador();
           estavaTravado = travado;
-          if (!podeGirar(agora)) { atualizarProgresso(); return; }
+          if (!podeGirar()) { atualizarProgresso(); return; }
           rotacao.decorrido += dt;
-          if (areaFileira && agora >= rotacao.autoRolagemAte) {
-            var maximo = areaFileira.scrollWidth - areaFileira.clientWidth;
-            if (maximo > 4 && areaFileira.scrollLeft < maximo - 1) {
-              areaFileira.classList.add('auto-rolando');
-              areaFileira.scrollLeft = Math.min(maximo, areaFileira.scrollLeft + dt * 0.028);
-              rotacao.ultimoAuto = agora;
-            }
-          }
           if (rotacao.decorrido >= rotacao.duracao) {
             rotacao.decorrido = 0;
             avancarArea(1);
@@ -4224,6 +4285,8 @@
           atualizarProgresso();
         }
         requestAnimationFrame(quadroRotacao);
+        document.addEventListener('visibilitychange', function () { ultimoQuadro = 0; });
+        window.addEventListener('focus', function () { ultimoQuadro = 0; });
         /* Só gira com o banner na tela: saiu da seção, congela. */
         if (window.IntersectionObserver && areaDestaque) {
           new IntersectionObserver(function (entradas) {
@@ -4237,29 +4300,6 @@
           if (rotacao.reduzido) normalizarPosicao();
           atualizarProgresso();
         });
-        /* Pressionar a seção segura o temporizador só enquanto o
-           dedo/mouse está embaixo; soltar não acrescenta pausa —
-           quem decide o recomeço é a interação (arrasto, aba e
-           pontinho reiniciam; mini-cards e faixas pausam). */
-        if (destaqueSecao) {
-          destaqueSecao.addEventListener('pointerdown', function () { rotacao.tocando = true; });
-          window.addEventListener('pointerup', function () { rotacao.tocando = false; });
-          window.addEventListener('pointercancel', function () { rotacao.tocando = false; });
-        }
-        /* Arrastar os mini-cards na mão pausa o deslize automático. */
-        if (areaFileira) {
-          areaFileira.addEventListener('pointerdown', function () {
-            areaFileira.classList.remove('auto-rolando');
-            pausarRotacao(7000);
-          });
-          areaFileira.addEventListener('wheel', function () { pausarRotacao(7000); }, { passive: true });
-          areaFileira.addEventListener('scroll', function () {
-            var agora = performance.now();
-            if (agora < rotacao.resetFileiraAte || agora - rotacao.ultimoAuto < 180) return;
-            areaFileira.classList.remove('auto-rolando');
-            pausarRotacao(6000);
-          }, { passive: true });
-        }
         /* Arrastar o banner para o lado troca de slide na mão, com
            a trilha seguindo o dedo e encaixe suave ao soltar.
            Só gesto com dominância horizontal conta: rolagem
@@ -4299,6 +4339,7 @@
                 return;
               }
               arrasto.eixo = 'horizontal';
+              rotacao.arrastando = true;
               arrasto.basePx = transformAtualPx() - dx;
               if (rotacao.normalizarTimer) {
                 clearTimeout(rotacao.normalizarTimer);
@@ -4316,6 +4357,7 @@
             if (!arrasto || ev.pointerId !== arrasto.id) return;
             var gesto = arrasto;
             arrasto = null;
+            rotacao.arrastando = false;
             var dx = ev.clientX - gesto.inicioX;
             var dy = ev.clientY - gesto.inicioY;
             /* Deslize rápido sem pointermove intermediário: decide
@@ -4350,6 +4392,7 @@
             if (!arrasto || ev.pointerId !== arrasto.id) return;
             var eraHorizontal = arrasto.eixo === 'horizontal';
             arrasto = null;
+            rotacao.arrastando = false;
             areaDestaque.classList.remove('arrastando');
             if (!eraHorizontal) return;
             /* Cancelamento nunca troca: volta ao slide atual. */
