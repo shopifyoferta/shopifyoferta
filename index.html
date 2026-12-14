@@ -2467,7 +2467,9 @@
          DESTAQUE NA ESTRUTURA DA PÁGINA DE CATEGORIA (14/12/2026,
          print do dono, à risca, com identidade própria):
          1) banner grande do carrossel com pontinhos (acima);
-         2) painel claro marfim logo abaixo: "Ofertas de [área]" à
+         2) painel branco puro premium logo abaixo (pedido do dono
+            em 14/12/2026: nada de tom amarelado/creme): "Ofertas
+            de [área]" à
             esquerda, selo preto com texto dourado "ATÉ X% OFF"
             ancorado no canto superior direito sobre a borda, e
             fileira de mini-cards brancos — foto em cima, preço
@@ -2487,17 +2489,17 @@
         /* Overflow visível controlado: só o selo sai do painel;
            a fileira de mini-cards rola dentro dela mesma. */
         overflow: visible;
-        background: linear-gradient(160deg, #fffdf6 0%, var(--marfim) 55%, #eadfc6 100%);
-        color: var(--tinta);
-        border: 1px solid rgba(133,101,42,.45);
+        background: #ffffff;
+        color: #111111;
+        border: 1px solid rgba(201,164,92,.55);
         border-radius: 28px;
         padding: 20px 0 16px 16px;
-        box-shadow: 0 28px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.9);
+        box-shadow: 0 24px 50px rgba(0,0,0,.5), 0 2px 10px rgba(0,0,0,.35);
       }
       .area-ofertas-cab { padding-right: 162px; margin-bottom: 14px; min-height: 54px; }
-      .area-ofertas-cab h3 { color: var(--tinta); font-size: clamp(22px, 5.4vw, 32px); }
+      .area-ofertas-cab h3 { color: #111111; font-size: clamp(22px, 5.4vw, 32px); }
       .area-ofertas-cab h3 em { color: var(--champagne-escuro); }
-      .area-ofertas-sub { color: var(--tinta-2); }
+      .area-ofertas-sub { color: #404040; }
       /* Selo preto/dourado transpondo a borda superior do
          painel no canto direito, como no print: metade fora,
          metade dentro, sem cobrir pontinhos nem mini-cards. */
@@ -2513,22 +2515,26 @@
       .area-ofertas-off small { color: var(--champagne-claro); letter-spacing: .24em; }
       .area-fileira {
         gap: 10px; padding: 2px 16px 8px 2px;
-        scrollbar-color: rgba(133,101,42,.55) transparent;
+        scrollbar-color: rgba(184,147,79,.65) transparent;
       }
-      .area-fileira::-webkit-scrollbar-thumb { background: rgba(133,101,42,.55); }
+      .area-fileira::-webkit-scrollbar-thumb { background: rgba(184,147,79,.65); }
+      /* Mini-cards brancos sobre o painel branco: borda cinza bem
+         clara e sombra macia neutra para se destacarem. */
       .mini-card {
         flex-basis: calc((100% - 20px) / 3.15);
-        border: 1px solid rgba(23,20,16,.09);
+        background: #ffffff; color: #111111;
+        border: 1px solid rgba(0,0,0,.08);
         border-radius: 16px;
-        box-shadow: 0 10px 24px rgba(64,48,16,.14);
+        box-shadow: 0 8px 22px rgba(0,0,0,.10), 0 1px 4px rgba(0,0,0,.06);
       }
       @media (hover: hover) {
-        .mini-card:hover { border-color: rgba(232,163,61,.8); box-shadow: 0 18px 36px rgba(64,48,16,.2); }
+        .mini-card:hover { border-color: rgba(201,164,92,.8); box-shadow: 0 16px 34px rgba(0,0,0,.16), 0 2px 6px rgba(0,0,0,.08); }
       }
+      .mini-nome { color: #3f3f46; }
       .mini-off { top: 6px; left: 6px; font-size: 10.5px; padding: 5px 7px; }
       .mini-corpo { padding: 8px 10px 11px; gap: 1px; }
-      .mini-de { font-size: 11.5px; min-height: 15px; white-space: nowrap; }
-      .mini-por { font-size: 16.5px; white-space: nowrap; }
+      .mini-de { font-size: 11.5px; min-height: 15px; white-space: nowrap; color: #71717a; }
+      .mini-por { font-size: 16.5px; white-space: nowrap; color: #111111; }
       .mini-pix { font-size: 10.5px; }
       .area-seta.anterior { left: 8px; }
       .area-seta.proxima { right: 8px; }
