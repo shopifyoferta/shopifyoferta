@@ -1,0 +1,23 @@
+name: sync-05h
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Montar index.html e conferir md5
+        run: |
+          cat parte-00 parte-01 parte-02 > index.html
+          echo "c76b2df6029bbbb931b7a0b0bccdd513  index.html" | md5sum -c -
+          grep -c "zs7mvs1nf4" index.html
+          grep -c "205,90" index.html
+          rm parte-00 parte-01 parte-02 .github/workflows/sync-05h.yml
+      - name: Commit e push
+        run: |
+          git config user.name "guilhermemeneses325-ui"
+          git config user.email "guilhermemeneses325@gmail.com"
+          git add -A
+          git commit -m "Loja: rodada 05h 15/12 (Cetaphil 205,90 + cupom Galderma, Kiss Me 104,90, Floratta 104,99, Brae 99,90, Borabella 111,90, Taiff 261,66, Principia sem cupom, GA.MA fora, 30 ofertas)"
+          git push
