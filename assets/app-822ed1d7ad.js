@@ -57,6 +57,8 @@
            conferencia (Elseve Bond Repair 14/12/2026, Jogo de
            Lencol Vianelli 13/12/2026). */
         function textoConferencia(idProduto) {
+          if (idProduto === 'jogo-panelas-turim-tramontina-5-pecas') return 'Preço conferido em 16/12/2026, na rodada das 15h (15:06)';
+          if (idProduto === 'serum-medicube-deep-vita-c') return 'Preço conferido em 16/12/2026, na rodada das 15h (15:05)';
           if (idProduto === 'kit-elseve-bond-repair') return 'Preço conferido em 14/12/2026';
           if (idProduto === 'jogo-lencol-vianelli') return 'Preço conferido em 13/12/2026';
           return 'Preço conferido em 16/12/2026, na rodada das 06h (06:02–06:11)';
