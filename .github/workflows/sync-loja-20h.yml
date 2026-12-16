@@ -1,0 +1,21 @@
+name: sync-loja-20h
+on:
+  push:
+    paths: ["ofertas.html"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: ofertas.html vira index.html
+        run: |
+          cp ofertas.html index.html
+          rm ofertas.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html ofertas.html
+          git commit -m "Loja: rodada 20h 15/12 (precos reconfirmados + Turim 184,90 + cupons)"
+          git push
