@@ -1,0 +1,33 @@
+name: fotos-base44-sync
+on:
+  push:
+    paths: [".github/workflows/fotos-base44-sync.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar e extrair fotos e videos
+        run: |
+          curl -fsSL -o /tmp/z0.zip "https://muse.ai/files/1559995317188099/2024062842312977/qx1m73iv4jqbxo64sp96x9sr/fotos-base44.zip" && unzip -oq /tmp/z0.zip
+          curl -fsSL -o /tmp/z1.zip "https://muse.ai/files/1559995317188099/2267831184172205/80tryqm9thnbyzvb244zvlai/video-cetaphil-locao-hidratante-1l.zip" && unzip -oq /tmp/z1.zip
+          curl -fsSL -o /tmp/z2.zip "https://muse.ai/files/1559995317188099/1164926372998286/8ydaey6p4kakrup8nnd8xo2e/video-jogo-de-panelas-turim-tramontina.zip" && unzip -oq /tmp/z2.zip
+          curl -fsSL -o /tmp/z3.zip "https://muse.ai/files/1559995317188099/1201588849097363/nexf6mkx2841tm41k3ith220/video-prancha-ga-ma.zip" && unzip -oq /tmp/z3.zip
+          curl -fsSL -o /tmp/z4.zip "https://muse.ai/files/1559995317188099/1728481625333068/q2insffh1gq8vxd5ee4xtcy7/video-protetor-solar-neutrogena.zip" && unzip -oq /tmp/z4.zip
+          curl -fsSL -o /tmp/z5.zip "https://muse.ai/files/1559995317188099/904906932704126/ctzaqe3gvktcyf6md909twhb/video-kit-principia-3-produtos-pele-sensivel.zip" && unzip -oq /tmp/z5.zip
+          curl -fsSL -o /tmp/z6.zip "https://muse.ai/files/1559995317188099/1481289624137554/vynjxj4m4mjvrrhle3zslgvu/video-kit-siage-pro-cronology-eudora.zip" && unzip -oq /tmp/z6.zip
+          curl -fsSL -o /tmp/z7.zip "https://muse.ai/files/1559995317188099/29455569374085248/p2w8oskvc3zyrbev5dq1k8px/video-perfume-kaiak-vital-natura.zip" && unzip -oq /tmp/z7.zip
+          curl -fsSL -o /tmp/z8.zip "https://muse.ai/files/1559995317188099/2330254814374292/m66yhm8hb5dvrpa79mnvlik8/video-kit-medicube-pdrn.zip" && unzip -oq /tmp/z8.zip
+          curl -fsSL -o /tmp/z9.zip "https://muse.ai/files/1559995317188099/1569244856267772/u296ukjpkc6r836v8usi95jn/video-kit-p-20-prancha.zip" && unzip -oq /tmp/z9.zip
+          curl -fsSL -o /tmp/z10.zip "https://muse.ai/files/1559995317188099/1346752910900473/i5m11ekxt2i0co8gppq615q5/video-kit-elseve-2-oleos-oleo-extraordinario.zip" && unzip -oq /tmp/z10.zip
+          curl -fsSL -o /tmp/z11.zip "https://muse.ai/files/1559995317188099/1030046553490523/rwesd6kkjk9cxz9qiogqu74w/video-kit-biofios.zip" && unzip -oq /tmp/z11.zip
+      - name: Commitar
+        run: |
+          git config user.name "netshopebrasil-bot"
+          git config user.email "bot@netshopebrasil.local"
+          git add fotos-base44
+          git commit -m "Fotos Base44: galerias corrigidas com fotos reais (17/12/2026)" || echo "sem mudancas"
+          git push
