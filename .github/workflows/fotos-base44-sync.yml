@@ -1,0 +1,25 @@
+name: fotos-base44-sync
+on:
+  push:
+    paths: [".github/workflows/fotos-base44-sync.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Baixar e extrair fotos v6 P-20 e GA.MA
+        run: |
+          curl -fsSL -o /tmp/z1.zip "https://muse.ai/files/1559995317188099/2555557401600120/njyp6fqh4a5on7s7y7i25bxt/fios-v6.zip" && unzip -oq /tmp/z1.zip "kit-p-20-prancha/01-principal.webp" "prancha-ga-ma/01-principal.webp" -d fotos-base44
+      - name: Commitar
+        run: |
+          git config user.name "netshopebrasil-bot"
+          git config user.email "bot@netshopebrasil.local"
+          git add fotos-base44/kit-p-20-prancha/01-principal.webp fotos-base44/prancha-ga-ma/01-principal.webp
+          git commit -m "Fotos v6: 01-principal P-20 e GA.MA (17/12/2026)" || echo "sem mudancas"
+          git pull --rebase origin main
+          git push
