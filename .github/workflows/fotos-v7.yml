@@ -1,5 +1,7 @@
 name: fotos-v7
 on: workflow_dispatch
+permissions:
+  contents: write
 jobs:
   unzip:
     runs-on: ubuntu-latest
