@@ -103,8 +103,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .od-corpo .od-detalhes{text-align:left}
 }
 
-/* Navegue por categoria: faixa de círculos com foto real de produto validado,
-   nome abaixo e setas laterais; sem produto validado, ícone + selo "Em breve" */
+/* Navegue por categoria: faixa de círculos com foto real representativa da
+   categoria (item genérico sem marca, inteiro), nome abaixo e setas laterais;
+   sem produto validado, selo "Em breve" abaixo do nome, fora do círculo */
 .destaques{margin:22px 0 4px;padding:20px 16px 14px;background:var(--faixa);
   border:1px solid var(--linha);border-radius:20px}
 .destaques-topo{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
@@ -122,12 +123,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .cat-circulo{display:flex;align-items:center;justify-content:center;width:84px;height:84px;
   border-radius:50%;background:var(--foto);border:1px solid var(--linha);overflow:hidden;
   transition:border-color .15s ease,box-shadow .15s ease}
-.cat-circulo img{width:100%;height:100%;object-fit:contain;display:block;padding:13%}
+/* A foto completa todo o redondo (cover, borda a borda, sem faixa nem
+   retângulo flutuando) e o item fica inteiro dentro do círculo, com margem:
+   as cat-*-v2.webp já vêm compostas assim (cena preenchendo o quadrado e
+   item na área segura central). Nunca voltar para foto pequena com fundo
+   chapado ao redor — isso lê como foto cortada dentro do destaque. */
+.cat-circulo img{width:100%;height:100%;object-fit:cover;display:block}
 button.cat-item:hover .cat-circulo{border-color:var(--secundario);
   box-shadow:0 10px 22px -16px rgba(16,18,24,.45)}
-.cat-icone{color:#7A8089}
 .cat-nome{margin-top:9px;font-weight:600;font-size:13px;line-height:1.3;
-  min-height:2.6em;max-width:100%}
+  min-height:2.6em;max-width:112px}
 .cat-selo{margin-top:5px;padding:2px 9px;border-radius:999px;background:var(--cupom-fundo);
   color:var(--azul);font-size:11px;font-weight:700;line-height:1.5;white-space:nowrap}
 .cat-seta-lateral{position:absolute;top:28px;z-index:2;display:flex;align-items:center;
@@ -159,13 +164,21 @@ button.cat-todas-item:hover{text-decoration:underline}
 }
 @media(min-width:1024px){
   .destaques{padding:24px 28px 18px}
-  .cat-faixa{gap:14px}
-  .cat-item{flex:1 1 0;min-width:92px}
-  .cat-circulo{width:92px;height:92px}
-  .cat-seta-lateral{top:32px}
-  .cat-seta-esq{left:-14px}
-  .cat-seta-dir{right:-14px}
+  .cat-faixa{gap:10px}
+  .cat-item{flex:1 1 0;min-width:84px}
+  .cat-circulo{width:84px;height:84px}
+  .cat-nome{font-size:12.5px}
+  .cat-seta-lateral{top:28px}
+  .cat-seta-esq{left:-25px}
+  .cat-seta-dir{right:-25px}
 }
+
+/* Página simples da categoria "Em breve" */
+.categoria-breve{padding-top:56px;padding-bottom:72px;text-align:center}
+.categoria-breve[hidden]{display:none}
+.categoria-breve h1{font-size:28px;margin:0 0 10px}
+.categoria-breve-msg{font-size:18px;color:var(--secundario);margin:0}
+.categoria-breve-voltar{width:fit-content;margin:26px auto 0}
 
 /* Elementos compartilhados do card e do detalhe */
 .card-desconto{min-height:20px;margin:0 0 4px;font-size:13px;font-weight:700;color:var(--vermelho)}
@@ -278,4 +291,4 @@ button.cat-todas-item:hover{text-decoration:underline}
 .faq p{color:var(--secundario);margin-top:8px}
 .relacionados{margin-top:44px}
 @media(max-width:480px){.ficha th{white-space:normal}}
-@media print{.cabecalho,.destaques,.filtros,.rodape,.btn{display:none}}
+@media print{.cabecalho,.destaques,.filtros,.rodape,.btn,.categoria-breve{display:none}}
