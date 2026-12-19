@@ -1,5 +1,5 @@
-@font-face{font-family:'Archivo';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/archivo-700.woff2) format('woff2')}
-@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/source-sans-3.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:700;font-display:optional;src:url(fonts/archivo-700.woff2) format('woff2')}
+@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:400 600;font-display:optional;src:url(fonts/source-sans-3.woff2) format('woff2')}
 :root{
   color-scheme:light dark;
   --fundo:#FFFFFF;--faixa:#F5F6F8;--texto:#191B20;--secundario:#5B6068;--linha:#E3E5EA;
@@ -14,6 +14,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html{scrollbar-gutter:stable}
 body{margin:0;background:var(--fundo);color:var(--texto);
   font:400 16px/1.5 'Source Sans 3',system-ui,sans-serif;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
