@@ -34,7 +34,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .cabecalho{background:var(--cabecalho);color:#F2F3F5}
 .cab-in{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding-top:12px;padding-bottom:12px}
 .marca{display:inline-flex;align-items:center;text-decoration:none}
-.marca img{height:34px;width:auto;max-width:210px;display:block}
+.marca img{height:34px;width:auto;max-width:210px;aspect-ratio:800/252;display:block}
 .cab-links{margin-left:auto;display:flex;gap:18px}
 .cab-links a{color:#F2F3F5;text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
 .cab-links a:hover{text-decoration:underline}
@@ -65,6 +65,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .od-data{margin:7px 0 0;font-size:13.5px;font-weight:600;letter-spacing:.04em;color:var(--secundario)}
 .od-grade{display:grid;gap:18px;padding-top:20px}
 .od-foto{display:block;background:var(--foto);border-radius:16px;aspect-ratio:2/1;overflow:hidden}
+.od-foto img{aspect-ratio:2/1}
 .od-foto img{width:100%;height:100%;object-fit:contain;display:block;padding:10px}
 .od-corpo h1{font-size:24px;line-height:1.25;margin:0 0 12px}
 .od-corpo h1 a{text-decoration:none}
@@ -128,7 +129,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
    as cat-*-v2.webp já vêm compostas assim (cena preenchendo o quadrado e
    item na área segura central). Nunca voltar para foto pequena com fundo
    chapado ao redor — isso lê como foto cortada dentro do destaque. */
-.cat-circulo img{width:100%;height:100%;object-fit:cover;display:block}
+.cat-circulo img{width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;display:block}
 button.cat-item:hover .cat-circulo{border-color:var(--secundario);
   box-shadow:0 10px 22px -16px rgba(16,18,24,.45)}
 .cat-nome{margin-top:9px;font-weight:600;font-size:13px;line-height:1.3;
@@ -213,8 +214,8 @@ button.cat-todas-item:hover{text-decoration:underline}
 @media(min-width:1024px){.grade{grid-template-columns:repeat(4,1fr);gap:20px}}
 .card{border:1px solid var(--linha);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;background:var(--fundo)}
 .card:hover{border-color:var(--secundario)}
-.card-foto{display:block;background:var(--foto);aspect-ratio:1;overflow:hidden}
-.card-foto img{width:100%;height:100%;object-fit:contain;display:block;padding:12px}
+.card-foto{display:block;background:var(--foto);aspect-ratio:1/1;overflow:hidden}
+.card-foto img{width:100%;height:100%;aspect-ratio:1/1;object-fit:contain;display:block;padding:12px}
 .sem-foto{display:flex;align-items:center;justify-content:center;color:#5B6068;font-size:14px;text-align:center;padding:16px}
 .card-corpo{padding:12px 14px 14px;display:flex;flex-direction:column;flex:1}
 .card h3{font-family:'Source Sans 3',system-ui,sans-serif;font-weight:600;font-size:15px;line-height:1.35;
@@ -256,15 +257,15 @@ button.cat-todas-item:hover{text-decoration:underline}
 .cat-link{font-weight:600;color:var(--azul);padding:2px}
 .det-grade{display:grid;gap:20px}
 @media(min-width:768px){.det-grade{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:start}}
-.galeria-foto{background:var(--foto);border:1px solid var(--linha);border-radius:14px;aspect-ratio:1;overflow:hidden}
-.galeria-foto img{width:100%;height:100%;object-fit:contain;display:block;padding:18px}
-.card-foto img[src="assets/kit-prato-raso-tramontina-churrasco-foto3.webp"],.galeria-foto img[src="assets/kit-prato-raso-tramontina-churrasco-foto3.webp"]{object-fit:contain;background:#ffffff;padding:20px}
-.miniaturas img[src="assets/kit-prato-raso-tramontina-churrasco-foto3.webp"]{object-fit:contain;background:#ffffff}
+.galeria-foto{background:var(--foto);border:1px solid var(--linha);border-radius:14px;aspect-ratio:1/1;overflow:hidden}
+.galeria-foto img{width:100%;height:100%;aspect-ratio:1/1;object-fit:contain;display:block;padding:18px}
+.card-foto img[src="assets/kit-prato-raso-tramontina-churrasco-foto3.webp"],.galeria-foto img[src="assets/kit-prato-raso-tramontina-churrasco-foto3.webp"]{aspect-ratio:1/1;object-fit:contain;background:#ffffff;padding:20px}
+.miniaturas img[src="assets/kit-prato-raso-tramontina-churrasco-foto3.webp"]{aspect-ratio:1/1;object-fit:contain;background:#ffffff}
 .galeria-legenda{font-size:13px;color:var(--secundario);margin-top:8px}
 .miniaturas{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .miniaturas button{width:68px;height:68px;background:var(--foto);border:2px solid var(--linha);border-radius:10px;padding:0;overflow:hidden}
 .miniaturas button[aria-pressed="true"]{border-color:var(--azul)}
-.miniaturas img{width:100%;height:100%;object-fit:contain;display:block;padding:5px}
+.miniaturas img{width:100%;height:100%;aspect-ratio:1/1;object-fit:contain;display:block;padding:5px}
 .det-info h1{font-size:26px}
 #det-titulo:focus{outline:none}
 .det-preco{font-size:36px;line-height:1.1;margin:0 0 10px;color:var(--vermelho)}
